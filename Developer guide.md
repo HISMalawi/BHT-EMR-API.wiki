@@ -6,7 +6,7 @@ structure, data model, and other concepts to help you get started.
 ## Setting up a development environment
 
 Setting up the application for development is covered in the
-[deployment](Deployment%20guide.md#Setting%20up%20for%20development) page. Please go through that
+[deployment](Deployment%20guide#Setting%20up%20for%20development) page. Please go through that
 first before proceeding. In addition to the requirements specified in the deployment guide, you
 may find the following useful:
 
@@ -100,4 +100,18 @@ Finally, `spec` contains the applications unit tests.
 
 ## Versioning and releases
 
-[TODO]
+Releases are primarily made quarterly in line with the
+[Department of HIV/AIDS](https://www.health.gov.mw/index.php/directorates/hiv-aids)
+reporting timelines. In between quarters there may be additional releases
+that mostly fix bugs with last major release.
+
+A [CHANGELOG](https://github.com/HISMalawi/BHT-EMR-API/blob/development/CHANGELOG.md)
+detailing all the changes between version is maintained. As a developer you
+are expected to log all significant changes you make to this document. The
+document contains information to guide you on how to go about making those
+changes but you can also refer to
+[keepachangelog.com](https://keepachangelog.com/en/1.0.0/). To make a release
+the [CHANGELOG](https://github.com/HISMalawi/BHT-EMR-API/blob/development/CHANGELOG.md)
+is updated with the new version then committed (with a message like
+'New release v4.12.0'). An annotated tag is then made on that commit with
+a summary of the changes on that tag.
