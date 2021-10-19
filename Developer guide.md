@@ -92,6 +92,69 @@ Finally, `spec` contains the applications unit tests.
 
 ## Data model
 
+The application is built on a data model inspired by
+[OpenMRS](https://wiki.openmrs.org/display/docs/Data+Model). The model is quite large and
+is divided into various domains serving different roles. We only make use of a subset of
+these domains and have added ours to serve other requirements like stock management.
+And within the domains that we use, we do not use everything OpenMRS offers and
+where necessary we do extend the data model to fit our needs. This section details what
+we use and how exactly we make use of it. Any changes that we have made are also
+documented accordingly.
+
+### Concepts
+
+![Concepts data model](./images/concepts-data-model.png)
+
+According to OpenMRS, "Concepts are defined and used to support strongly coded data throughout
+the system." In short concepts provides names of various things. They may also define questions
+and their answers (more on this in the Observations section).
+
+Concepts comprise a number of entities but we make use of the following entities
+only: `concept`, `concept_name`, and `concept_set`. A `concept` is also linked to
+`concept_datatype` and `concept_class`. We mantain this structure but do not take advantage
+of these additional entities.
+
+`concept` is the unit that everything else refers to. Where ever a name is required,
+a reference to a particular concept is made.
+
+`concept_name` maps various names to a single concept, for example 'HIV' and
+'Human Immunodeficiency Virus' are both names of the same concept (they name the same thing). 
+
+`concept_set` is just a grouping of concepts under one name (another concept). For example 
+you can group all Antiretroviral drugs under one concept. Thus if you need to retrieve
+the concepts you can simply look up Antiretroviral drugs under `concept_set`.
+
+### Encounter
+
+[TODO]
+
+### Observation
+
+[TODO]
+
+### Order
+
+[TODO]
+
+### Patient
+
+[TODO]
+
+
+### User
+
+[TODO]
+
+### Person
+
+[TODO]
+
+### Groups/Workflow
+
+[TODO]
+
+### Other
+
 [TODO]
 
 ## More about services
