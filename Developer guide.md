@@ -101,6 +101,27 @@ where necessary we do extend the data model to fit our needs. This section detai
 we use and how exactly we make use of it. Any changes that we have made are also
 documented accordingly.
 
+Before proceeding there are a couple of things one should know. There are some properties
+that all entities in the OpenMRS model share:
+
+- Entities within OpenMRS can broadly be classified into metadata and data. Metadata
+  mostly provides names of things and the data is information collected about patients.
+- All entities have a creator and date_created.
+- Some entities have an updated_by and a date_updated field. This only applies to entities
+  that can be updated. Not everything is allowed to be updated, some entities you can
+  only create and delete.
+- Nothing is ever deleted, entities are merely soft-deleted. Soft-delete is facilitated by
+  the voided, voided_by, and date_voided for data. For metadata retired, retired_by, and
+  date_retired provide that functionality. The distinction between voiding and retiring is
+  that voided items become inaccessible whilst retired items remain accessible but can not
+  be used to create new things. So if there is a data item referencing some metadata and
+  the metadata is retired, the reference still remains valid. However, if the data item is
+  referencing another data item which is voided, the reference then becomes invalid
+  (maintenance of this data integrity is within the application, in our case to make life
+  easier for ourselves we decided not to allow voiding of individual data elements like
+  a patient's weight but rather void the entire tree this data item is within - more of
+  this on [encounters](#encounter)).
+
 ### Concepts
 
 ![Concepts data model](./images/concepts-data-model.png)
@@ -126,7 +147,28 @@ the concepts you can simply look up Antiretroviral drugs under `concept_set`.
 
 ### Encounter
 
-[TODO]
+OpenMRS defines this as "metadata regarding health care providers intervention with
+a patient." An encounter is essentially a unit that groups together related data on
+a patient collected by a health care provider at a given location. This domain comprises
+two entities: `encounter` and `encounter_type`. `encounter_type` provides a name for
+an `encounter`, every `encounter` has a name. Besides a name an `encounter` has a provider,
+location, and an encounter datetime.
+
+An `encounter`'s provider is not necessarily the same as the creator of the encounter.
+A provider is more or less the source of the information being entered. In some cases
+a clinician may interact with a patient and have all the information about recorded in
+some other media like paper. The clinician in this case is the provider of the information
+but may not be the person that enters this information into the application.
+
+Every `encounter` has a location. The location simply refers to the point of interaction
+between the provider and patient. For example a provider and a patient can interact at
+a clinic's reception and later on in the consultation room. In such a case then we will
+have two encounters: one at the reception and the next at the consultation room.
+
+Finally, an `encounter` has an encounter_datetime. This just records the time when the
+encounter occurred. As has been explained for provider above, an encounter may not always
+be entered into the application at the time a provider interacts with a patient. The
+entry may be done at a later time. This field helps back date to the correct time. 
 
 ### Observation
 
