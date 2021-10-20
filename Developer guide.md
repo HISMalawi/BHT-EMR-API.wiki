@@ -120,7 +120,7 @@ that all entities in the OpenMRS model share:
   (maintenance of this data integrity is within the application, in our case to make life
   easier for ourselves we decided not to allow voiding of individual data elements like
   a patient's weight but rather void the entire tree this data item is within - more of
-  this on [encounters](#encounter)).
+  this on [observations](#observation)).
 
 ### Concepts
 
@@ -172,7 +172,30 @@ entry may be done at a later time. This field helps back date to the correct tim
 
 ### Observation
 
-[TODO]
+An `observation` records a single piece of information about a patient at a given point in
+time. Related observations are collected under a single encounter. For example, a patient
+may have their weight, height, and temparature at the vitals station. These would be saved
+as three observations under something like a vitals encounter.
+
+An observation has a concept which can be thought of as the name of the observation or
+the question the observation is asking. Think of something like "what is this patient's
+weight?", that is a question being asked by the "Weight" observation. And to each
+observation is an answer which may be a number, a date, plain text, or another concept.
+These are stored in value_numeric, value_datetime, value_text, and value_coded fields.
+value_coded may be accompanied by a value_coded_name_id which specifies an exact name
+to look at in cases where a concept may have multiple names.
+
+Observations may also be linked to other observations to form an observation group. This
+is useful for questions that have multiple answers. For example the question "what side
+effects is this patient experiencing from this drug?" is one that may have multiple
+answers. In such a case, a parent observation would be constructed that holds the
+drug in question and then child observations would be created, each holding one side
+effect, that would be linked to the parent observation.
+
+An observation can also be linked to an [order](#order). An observation in this
+case acts as a sort of metadata for the order. For example, an observation may carry
+how much of a drug is given to a patient for a given drug order.
+
 
 ### Order
 
