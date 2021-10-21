@@ -74,7 +74,8 @@ our experience we find this approach eases unit testing and we don't have to thi
 about where to place a method in cases where the method cuts across multiple models.
 In other words, service objects provide us a context for a given operation
 (for example you will find everything to do with drug dispensations under a dispensation
-service not models/drug_order, models/observation, nor models/patient).
+service not models/drug_order, models/observation, nor models/patient). More about services
+is documented [here](Services).
 
 `app/utils` contains various utility methods used across the entire project. These range from
 basic date processing operations to helpers for concurrency. These methods do not carry
@@ -219,10 +220,6 @@ how much of a drug is given to a patient for a given drug order.
 [TODO]
 
 ### Other
-
-[TODO]
-
-## More about services
 
 [TODO]
 
